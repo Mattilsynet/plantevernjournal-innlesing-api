@@ -60,7 +60,7 @@ dependencies {
     implementation("org.wololo:jts2geojson:0.18.1")
 
     // virtual-nats
-    implementation(platform("no.mattilsynet.virtualnats:virtual-nats-bom:2026.08.21-11.29-e5ea23474c76"))
+    implementation(platform("no.mattilsynet.virtualnats:virtual-nats-bom:2026.11.23-09.52-891c3de0bf5d"))
     implementation("no.mattilsynet.virtualnats:virtual-nats-core")
     implementation("no.mattilsynet.virtualnats:virtual-nats-spring")
 
