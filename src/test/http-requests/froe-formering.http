@@ -6,13 +6,13 @@ Content-Type: application/json
 {
   "behandledeVekster": [
     {
-      "bbchFase": "05",
-      "eppoKode": "SOLTU",
+      "bbchFase": "06",
+      "eppoKode": "EPIRO",
       "partinummer": 2
     },
     {
       "bbchFase": "01",
-      "eppoKode": "MMMMM",
+      "eppoKode": "ARCCO",
       "partinummer": 27
     }
   ],
