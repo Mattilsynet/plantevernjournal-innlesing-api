@@ -104,6 +104,34 @@ internal class EppoServiceTest {
     }
 
     @Test
+    fun `getNavnFraEppoKode godtar koden 3TOOLO`() {
+        // Given:
+        doReturn(null).`when`(eppoKvConsumer).getEppoNavnFraNats(eppoKode = "3TOOLO")
+        runBlocking {
+            doReturn(
+                listOf(createEppoTaxonMock(
+                    eppoKode = "3TOOLO",
+                    level = 3,
+                    type = "Not Specified",
+                    ))
+            ).`when`(eppoApiClient).getNavnFraEppoKode(eppoKode = "3TOOLO")
+        }
+
+        // When & then:
+        runBlocking {
+            assertEquals(
+                "Plantenavnet",
+                eppoService.getNavnFraEppoKode(eppoKode = "3TOOLO")
+            )
+
+            verify(eppoApiClient, times(1)).getNavnFraEppoKode(eppoKode = "3TOOLO")
+            verify(eppoKvConsumer, times(1)).getEppoNavnFraNats(eppoKode = "3TOOLO")
+            verify(eppoKvConsumer, times(1))
+                .putEppoTilNats(EppoNats(eppoKode = "3TOOLO", eppoNavn = "Plantenavnet"))
+        }
+    }
+
+    @Test
     fun `getNavnFraEppoKode godtar ikke koden 3GRALL`() {
         // Given:
         doReturn(null).`when`(eppoKvConsumer).getEppoNavnFraNats(eppoKode = "3GRALL")
@@ -120,8 +148,8 @@ internal class EppoServiceTest {
             }
         }.message!!.let { message ->
             Assertions.assertEquals(
-                "Koden 3GRALL er ikke gyldig for innmelding. Det er kun koder for Crop groups som kan " +
-                        "sendes inn",
+                "Koden 3GRALL er ikke gyldig for innmelding. Det er kun koder for Crop groups og " +
+                        "non-crop objects som kan sendes inn",
                 message
             )
 

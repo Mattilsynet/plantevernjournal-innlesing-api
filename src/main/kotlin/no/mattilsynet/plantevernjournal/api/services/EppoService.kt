@@ -26,9 +26,10 @@ class EppoService(
                 require(
                     eppoTaxon.type != "Not Specified" ||
                             (eppoTaxon.eppocode.startsWith("3") &&
-                                    eppoTaxon.eppocode.endsWith("C"))
+                                    (eppoTaxon.eppocode.last() in "CO"))
                 ) {
-                    "Koden $eppoKode er ikke gyldig for innmelding. Det er kun koder for Crop groups som kan sendes inn"
+                    "Koden $eppoKode er ikke gyldig for innmelding. Det er kun koder for Crop groups og " +
+                            "non-crop objects som kan sendes inn"
                 }
             }
             ?.prefname

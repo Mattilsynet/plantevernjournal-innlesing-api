@@ -109,7 +109,7 @@ I Eppodatabasen er det laget et kodeverk for klassifisering av planter, og det s
 
 Det finnes flere måter å hente eppokoder for planter på, dokumentasjon til rest-api'et til eppo finnes her: https://data.eppo.int/documentation/rest Det er også mulig å manuelt søke på planter på nettsiden: https://gd.eppo.int/
 
-Det valideres om det er gyldige eppokoder som sendes inn, og det returneres feil dersom en eller flere koder ikke finnes i eppo-databasen. Kodene som sendes inn må være på _Species_ (8) eller _Genus_ (7) nivå. Det er også mulig å sende inn koden for gressavling (3GRAC).Koder fra andre deler av hierarkiet vil gi feil.
+Det valideres om det er gyldige eppokoder som sendes inn, og det returneres feil dersom en eller flere koder ikke finnes i eppo-databasen. Kodene som sendes inn må være på _Species_ (8) eller _Genus_ (7) nivå. Det er også mulig å sende inn koden for [gressavling](https://gd.eppo.int/taxon/3GRAC) og [non-crop objects](https://gd.eppo.int/taxon/3NOCRO).Koder fra andre deler av hierarkiet vil gi feil.
 
 Det finnes ikke eppokoder for alle plantearter, så det kan være tilfeller hvor man ikke klarer å angi eksakt hva som er sprøytet på. Da skal den nærmeste eppokoden i hierarkiet sendes inn, og så angis sort i feltet for 'sort'.
 
